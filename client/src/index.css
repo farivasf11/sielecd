@@ -1,0 +1,194 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* ----------------------Estilos Generales------------------------------ */
+
+header {
+  background-color: #333;
+  color: #fff;
+  padding: 10px 0;
+  text-align: center;
+}
+
+header h1 {
+  margin-bottom: 10px;
+}
+
+nav ul {
+  list-style-type: none;
+}
+
+nav ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Mantine Modal uses <section role="dialog" aria-modal="true"> — exclude from layout rules */
+section:not([aria-modal="true"]) {
+  padding: 20px;
+  background-color: #fff;
+  margin: 20px auto;
+  max-width: 1200px;
+}
+
+footer {
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+/* -----------------------------Diseño responsivo----------------------------------- */
+
+/*  Dispositivos Móviles en Orientación Vertical */
+@media (max-width: 600px) {
+  header {
+    padding: 20px 10px;
+  }
+
+  nav ul li {
+    display: block;
+    margin: 10px 0;
+  }
+
+  section:not([aria-modal="true"]) {
+    padding: 10px;
+  }
+}
+
+nav ul {
+  list-style-type: none;
+}
+
+nav ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Mantine Modal uses <section role="dialog" aria-modal="true"> — exclude from layout rules */
+section:not([aria-modal="true"]) {
+  padding: 20px;
+  background-color: #fff;
+  margin: 20px auto;
+  max-width: 1200px;
+}
+
+/* Tablets y móviles en orientación horizontal */
+@media (min-width: 601px) and (max-width: 768px) {
+  nav ul li {
+    margin: 5px 10px;
+  }
+
+  section:not([aria-modal="true"]) {
+    padding: 15px;
+  }
+}
+
+/* Pantallas medianas (tabletas grandes y pantallas pequeñas) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  section:not([aria-modal="true"]) {
+    padding: 20px;
+  }
+}
+
+/* Pantallas grandes (laptops y monitores de escritorio) */
+@media (min-width: 1025px) {
+  header h1 {
+    font-size: 2.2rem;
+  }
+
+  nav ul li {
+    margin: 0 20px;
+  }
+
+  section:not([aria-modal="true"]) {
+    padding: 25px;
+  }
+}

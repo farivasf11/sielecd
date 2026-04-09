@@ -1,0 +1,22 @@
+{
+  "name": "sielecd-monorepo",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "client",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:electron\"",
+    "dev:api": "npm run dev -w backend",
+    "dev:web": "npm run dev -w client",
+    "dev:electron": "wait-on -t 120000 http://127.0.0.1:4000/api/healthcheck http-get://127.0.0.1:5173 && npm run dev -w sielecd-desktop",
+    "build:web": "npm run build -w client",
+    "build:api": "npm run build -w backend",
+    "build:desktop": "npm run build:web && npm run build:api && npm run build -w sielecd-desktop"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "wait-on": "^8.0.1"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+**/dist/
+apps/desktop/dist/
+apps/desktop/dist.zip
+*.exe
+*.log
+.DS_Store

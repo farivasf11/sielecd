@@ -1,0 +1,45 @@
+{
+  "name": "sielecd-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "dev": "electron .",
+    "build": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "mx.sielecd.app",
+    "productName": "SIELECD",
+    "directories": {
+      "output": "dist"
+    },
+    "files": ["main.cjs", "preload.cjs"],
+    "extraResources": [
+      {
+        "from": "../../backend",
+        "to": "api",
+        "filter": [
+          "**/*",
+          "!**/prisma/dev.db",
+          "!**/prisma/*.db-journal"
+        ]
+      },
+      {
+        "from": "../../client/dist",
+        "to": "renderer"
+      }
+    ],
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
