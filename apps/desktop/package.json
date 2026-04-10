@@ -14,6 +14,7 @@
   "build": {
     "appId": "mx.sielecd.app",
     "productName": "SIELECD",
+    "npmRebuild": false,
     "directories": {
       "output": "dist"
     },
